@@ -22,14 +22,14 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    [data-view][hidden] { display: none !important; }
     body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
     a { color: inherit; }
     .topline { height: 5px; background: var(--gold); }
     header { background: var(--cream); }
     .nav-wrap { width: min(1120px, calc(100% - 40px)); margin: auto; min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--plum); }
-    /* Replace the initials mark below with J&J Beauty's logo when available. */
-    .logo-mark { width: 50px; height: 50px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; font: 1.05rem var(--serif); letter-spacing: -.08em; }
+    .logo-mark { display: block; width: 54px; height: 54px; object-fit: contain; }
     .brand-name { font: 1.45rem var(--serif); letter-spacing: .01em; }
     nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); }
     nav a { text-decoration: none; font-size: .9rem; }
@@ -46,13 +46,7 @@
     h1 { color: var(--plum-deep); font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 19px; }
     .hero-copy > p:not(.eyebrow) { max-width: 470px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin: 0 0 27px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    /* Photo placeholder: replace with a portrait of Priyanka Shah or salon photo. */
-    .portrait-placeholder { position: relative; min-height: 440px; display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg, #b9d8ce, #4c8a7d); }
-    .portrait-placeholder::before, .portrait-placeholder::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.65); inset: 16px; pointer-events: none; }
-    .portrait-placeholder::after { inset: 27px; }
-    .portrait-note { max-width: 220px; padding: 24px; color: var(--plum); text-align: center; line-height: 1.6; }
-    .portrait-note strong { display: block; font: 1.45rem var(--serif); margin-bottom: 7px; }
-    .portrait-note span { font-size: .82rem; }
+    .portrait-placeholder { display: block; width: 100%; height: 100%; min-height: 440px; object-fit: cover; }
     .intro { padding: 82px 20px; text-align: center; }
     .section-inner { width: min(850px, 100%); margin: auto; }
     h2 { color: var(--plum); font-size: clamp(2rem, 4vw, 3.15rem); margin: 0 0 17px; }
@@ -62,13 +56,14 @@
     .section-heading { text-align: center; margin-bottom: 38px; }
     .section-heading .eyebrow { margin-bottom: 12px; }
     .section-heading p:last-child { color: var(--muted); margin: 0; font-size: .9rem; }
-    .price-card { background: var(--paper); border: 1px solid var(--line); padding: 8px clamp(20px, 5vw, 54px); }
-    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-    .price-row:last-child { border: 0; }
-    .price-row h3 { color: var(--plum); font-size: 1.2rem; margin: 0 0 5px; }
-    .price-row p { color: var(--muted); font-size: .85rem; margin: 0; }
-    .price { color: var(--plum); font-weight: 700; white-space: nowrap; }
-    .price-note { color: var(--muted); text-align: center; font-size: .82rem; line-height: 1.6; margin: 17px 0 0; }
+    .price-group { margin: 0 0 30px; }
+    .price-category { color: var(--plum); font-size: 1.55rem; margin: 0 0 14px; }
+    .price-card { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+    .price-card th, .price-card td { padding: 15px clamp(14px, 3vw, 28px); border-bottom: 1px solid var(--line); }
+    .price-card th { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+    .price-card th:last-child, .price-card td:last-child { text-align: right; white-space: nowrap; }
+    .price-card td:first-child { color: var(--plum); font-weight: 550; }
+    .price-card tr:last-child td { border-bottom: 0; }
     .contact { padding: 80px 20px; text-align: center; }
     .contact-card { width: min(520px, 100%); margin: 30px auto 0; background: var(--cream); padding: 32px 24px; }
     .contact-card address { font-style: normal; line-height: 1.8; color: var(--muted); }
@@ -88,8 +83,11 @@
     @media (max-width: 420px) {
       .brand-name { font-size: 1.25rem; }
       nav a { font-size: .82rem; }
-      .price-row { gap: 10px; }
-      .price-row h3 { font-size: 1.05rem; }
+      .price-card th, .price-card td { padding: 13px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button { transition: none; }
     }
   </style>
 </head>
@@ -98,13 +96,13 @@
   <header>
     <div class="nav-wrap">
       <a class="brand" href="#home" aria-label="J and J Beauty home">
-        <span class="logo-mark" aria-hidden="true">J&amp;J</span>
+        <img class="logo-mark" src="images/replace-with-jj-beauty-logo.svg" alt="J&amp;J Beauty logo placeholder">
         <span class="brand-name">J&amp;J Beauty</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact Us</a>
+        <a href="#home" data-view-link="home">Home</a>
+        <a href="#services" data-view-link="services">Services</a>
+        <a href="#contact" data-view-link="contact">Contact Us</a>
         <!-- Replace this example URL with J&J Beauty's booking link. -->
         <a class="button button-primary" href="https://example.com/booking" target="_blank" rel="noopener noreferrer">Book Now</a>
       </nav>
@@ -112,24 +110,22 @@
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero" id="home" data-view="home" aria-labelledby="home-title">
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Beauty, with a personal touch</p>
-          <h1>Feel beautiful.<br>Feel like you.</h1>
+          <h1 id="home-title">Feel beautiful.<br>Feel like you.</h1>
           <p>Welcome to J&amp;J Beauty, where Priyanka Shah brings care, creativity, and a personal touch to every visit. Take a moment for yourself in our friendly Welland salon.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://example.com/booking" target="_blank" rel="noopener noreferrer">Book an Appointment</a>
             <a class="button button-outline" href="#services">Explore Services</a>
           </div>
         </div>
-        <div class="portrait-placeholder" role="img" aria-label="Placeholder for a portrait of salon owner Priyanka Shah">
-          <div class="portrait-note"><strong>Meet Priyanka Shah</strong><span>Owner &amp; beauty professional<br>Portrait photo placeholder</span></div>
-        </div>
+        <img class="portrait-placeholder" src="images/replace-with-priyanka-shah-portrait.svg" alt="Portrait placeholder for J&amp;J Beauty owner Priyanka Shah">
       </div>
     </section>
 
-    <section class="intro" aria-labelledby="welcome-title">
+    <section class="intro" data-view="home" aria-labelledby="welcome-title">
       <div class="section-inner">
         <p class="eyebrow">Welcome to J&amp;J Beauty</p>
         <h2 id="welcome-title">A little time just for you</h2>
@@ -137,25 +133,71 @@
       </div>
     </section>
 
-    <section class="services" id="services" aria-labelledby="services-title">
+    <section class="services" id="services" data-view="services" aria-labelledby="services-title">
       <div class="services-inner">
         <div class="section-heading">
           <p class="eyebrow">Our menu</p>
-          <h2 id="services-title">Services &amp; Pricing</h2>
-          <p>Sample prices in Canadian dollars. Final rates can be updated by the salon.</p>
+          <h2 id="services-title">Jade &amp; Jewels Beauty Menu</h2>
+          <p>Prices in Canadian dollars.</p>
         </div>
-        <div class="price-card">
-          <div class="price-row"><div><h3>Haircut &amp; Style</h3><p>Consultation, cut, and finished style</p></div><span class="price">$45+</span></div>
-          <div class="price-row"><div><h3>Blowout</h3><p>Wash and smooth, polished finish</p></div><span class="price">$35+</span></div>
-          <div class="price-row"><div><h3>Root Colour</h3><p>Root touch-up and style</p></div><span class="price">$75+</span></div>
-          <div class="price-row"><div><h3>Full Colour</h3><p>All-over colour; price varies by length</p></div><span class="price">$95+</span></div>
-          <div class="price-row"><div><h3>Eyebrow Shaping</h3><p>Clean, defined brows</p></div><span class="price">$15+</span></div>
-        </div>
-        <p class="price-note">Sample menu for planning purposes. Prices may vary by hair length, service needs, or consultation. Please confirm current pricing when booking.</p>
+        <section class="price-group" aria-labelledby="threading-wax-title">
+          <h3 class="price-category" id="threading-wax-title">Threading and Regular Wax</h3>
+          <table class="price-card"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Eyebrows</td><td>$7</td></tr><tr><td>Upper lips</td><td>$4</td></tr><tr><td>Lower lip</td><td>$4</td></tr><tr><td>Chin</td><td>$7</td></tr><tr><td>Sides</td><td>$7</td></tr><tr><td>Forehead</td><td>$4</td></tr><tr><td>Unibrow</td><td>$3</td></tr><tr><td>Front neck wax</td><td>$7</td></tr><tr><td>Back neck wax</td><td>$7</td></tr><tr><td>Full face wax</td><td>$25</td></tr><tr><td>Full face threading</td><td>$30</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="regular-wax-title">
+          <h3 class="price-category" id="regular-wax-title">Regular Wax</h3>
+          <table class="price-card"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Underarms</td><td>$10</td></tr><tr><td>Bikini line</td><td>$20</td></tr><tr><td>Brazilian</td><td>$35</td></tr><tr><td>Bum</td><td>$15</td></tr><tr><td>Half arms</td><td>$12</td></tr><tr><td>Full arms</td><td>$22</td></tr><tr><td>Lower legs</td><td>$20</td></tr><tr><td>Upper legs</td><td>$25</td></tr><tr><td>Full legs</td><td>$35</td></tr><tr><td>Full back</td><td>$15</td></tr><tr><td>Half back</td><td>$10</td></tr><tr><td>Full front</td><td>$15</td></tr><tr><td>Stomach</td><td>$10</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="nufree-face-title">
+          <h3 class="price-category" id="nufree-face-title">Nufree Organic Wax (Face)</h3>
+          <table class="price-card"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Eyebrows</td><td>$12</td></tr><tr><td>Upper lips</td><td>$6</td></tr><tr><td>Lower lip</td><td>$6</td></tr><tr><td>Chin</td><td>$10</td></tr><tr><td>Side</td><td>$10</td></tr><tr><td>Unibrow</td><td>$5</td></tr><tr><td>Forehead</td><td>$6</td></tr><tr><td>Front neck</td><td>$10</td></tr><tr><td>Back neck</td><td>$10</td></tr><tr><td>Full face wax</td><td>$30</td></tr><tr><td>Nostril</td><td>$6</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="nufree-body-title">
+          <h3 class="price-category" id="nufree-body-title">Nufree (Body)</h3>
+          <table class="price-card"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Underarms</td><td>$15</td></tr><tr><td>Bikini line</td><td>$25</td></tr><tr><td>Brazilian</td><td>$45</td></tr><tr><td>Bum</td><td>$25</td></tr><tr><td>Half arms</td><td>$30</td></tr><tr><td>Full arms</td><td>$45</td></tr><tr><td>Upper legs</td><td>$50</td></tr><tr><td>Lower legs</td><td>$45</td></tr><tr><td>Full legs</td><td>$75</td></tr><tr><td>Full back</td><td>$30</td></tr><tr><td>Half back</td><td>$25</td></tr><tr><td>Full front</td><td>$30</td></tr><tr><td>Stomach</td><td>$25</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="regular-package-title">
+          <h3 class="price-category" id="regular-package-title">Regular Wax Package</h3>
+          <table class="price-card"><thead><tr><th scope="col">Package</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Full arms, legs and underarms</td><td>$60</td></tr><tr><td>Full arms, legs, underarms and Brazilian</td><td>$80</td></tr><tr><td>Full body waxing</td><td>$90</td></tr><tr><td>Full arms, legs and Nufree underarms</td><td>$64</td></tr><tr><td>Full arms, legs, Nufree underarms and Brazilian</td><td>$94</td></tr><tr><td>Full body with Nufree Brazilian and underarms</td><td>$104</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="nufree-package-title">
+          <h3 class="price-category" id="nufree-package-title">Nufree Organic Wax Package</h3>
+          <table class="price-card"><thead><tr><th scope="col">Package</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Full arms, legs and underarms</td><td>$130</td></tr><tr><td>Full arms, legs, underarms and Brazilian</td><td>$175</td></tr><tr><td>Full body waxing Nufree</td><td>$220</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="casmara-facial-title">
+          <h3 class="price-category" id="casmara-facial-title">Casmara Facial</h3>
+          <table class="price-card"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Collagen facial</td><td>$80</td></tr><tr><td>Pigmentation facial</td><td>$80</td></tr><tr><td>Gold facial</td><td>$80</td></tr><tr><td>Anti-aging facial</td><td>$80</td></tr><tr><td>Acne facial</td><td>$80</td></tr><tr><td>Basic facial</td><td>$45</td></tr><tr><td>Bioline facial</td><td>$100</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="advanced-facial-title">
+          <h3 class="price-category" id="advanced-facial-title">Advanced Facial Treatment</h3>
+          <table class="price-card"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Microdermabrasion</td><td>$120</td></tr><tr><td>Hydradermabrasion</td><td>$120</td></tr>
+          </tbody></table>
+        </section>
+        <section class="price-group" aria-labelledby="brow-lash-title">
+          <h3 class="price-category" id="brow-lash-title">Brow and Lash Tint</h3>
+          <table class="price-card"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody>
+            <tr><td>Brow tint</td><td>$10</td></tr><tr><td>Henna brow tint</td><td>$15</td></tr><tr><td>Lash tint</td><td>$15</td></tr><tr><td>Brow lamination</td><td>$40</td></tr>
+          </tbody></table>
+        </section>
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" data-view="contact" aria-labelledby="contact-title">
       <div class="section-inner">
         <p class="eyebrow">We’d love to see you</p>
         <h2 id="contact-title">Visit J&amp;J Beauty</h2>
@@ -167,5 +209,52 @@
     </section>
   </main>
   <footer><p>© <span id="year">2026</span> J&amp;J Beauty · Welland, Ontario</p></footer>
+  <script>
+    (() => {
+      const views = new Set(["home", "services", "contact"]);
+      const viewSections = [...document.querySelectorAll("[data-view]")];
+      const viewLinks = [...document.querySelectorAll("[data-view-link]")];
+
+      function showView(view, { normalizeHash = false } = {}) {
+        const selectedView = views.has(view) ? view : "home";
+
+        viewSections.forEach((section) => {
+          section.hidden = section.dataset.view !== selectedView;
+        });
+        viewLinks.forEach((link) => {
+          if (link.dataset.viewLink === selectedView) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        if (normalizeHash && location.hash !== `#${selectedView}`) {
+          history.replaceState(null, "", `#${selectedView}`);
+        }
+        window.scrollTo(0, 0);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const view = link.hash.slice(1);
+          if (!views.has(view)) return;
+
+          event.preventDefault();
+          if (location.hash === `#${view}`) {
+            showView(view);
+          } else {
+            location.hash = view;
+          }
+        });
+      });
+
+      window.addEventListener("hashchange", () => {
+        showView(location.hash.slice(1), { normalizeHash: true });
+      });
+
+      showView(location.hash.slice(1), { normalizeHash: true });
+    })();
+  </script>
 </body>
 </html>

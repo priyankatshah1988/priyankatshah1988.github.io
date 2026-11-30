@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Replace with Priyanka Shah's portrait</title>
+  <desc id="desc">Portrait image placeholder for J&amp;J Beauty. Replace this file with a photo of salon owner Priyanka Shah.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7ebe4"/><stop offset="1" stop-color="#4c8a7d"/></linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="32" y="32" width="736" height="936" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+  <circle cx="400" cy="340" r="116" fill="#fff" fill-opacity=".36"/>
+  <path d="M170 800c20-170 112-260 230-260s210 90 230 260" fill="#fff" fill-opacity=".36"/>
+  <text x="400" y="875" text-anchor="middle" fill="#073b43" font-family="Georgia,serif" font-size="42">Replace with Priyanka's photo</text>
+  <text x="400" y="923" text-anchor="middle" fill="#073b43" font-family="Arial,sans-serif" font-size="23">J&amp;J Beauty · Owner portrait</text>
+</svg>

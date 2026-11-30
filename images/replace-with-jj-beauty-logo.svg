@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" role="img" aria-labelledby="title desc">
+  <title id="title">Replace with the J&amp;J Beauty logo</title>
+  <desc id="desc">Temporary J&amp;J Beauty logo placeholder. Replace this file with the salon's final logo.</desc>
+  <rect width="600" height="220" rx="8" fill="#eaf4f1"/>
+  <circle cx="112" cy="110" r="70" fill="none" stroke="#c39a4a" stroke-width="3"/>
+  <text x="112" y="122" text-anchor="middle" fill="#075b5b" font-family="Georgia,serif" font-size="39">J&amp;J</text>
+  <text x="215" y="104" fill="#073b43" font-family="Georgia,serif" font-size="45">J&amp;J Beauty</text>
+  <text x="218" y="145" fill="#5e7471" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">REPLACE WITH FINAL LOGO</text>
+</svg>
