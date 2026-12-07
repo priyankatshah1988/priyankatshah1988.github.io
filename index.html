@@ -46,7 +46,23 @@
     h1 { color: var(--plum-deep); font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 19px; }
     .hero-copy > p:not(.eyebrow) { max-width: 470px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin: 0 0 27px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .portrait-placeholder { display: block; width: 100%; height: 100%; min-height: 440px; object-fit: cover; }
+    .offers-carousel { position: relative; min-width: 0; }
+    .offer-slide { min-height: 0; padding: 0; display: flex; justify-content: center; }
+    .offer-slide[hidden] { display: none; }
+    .offer-slide img { display: block; width: 100%; height: min(65vh, 640px); object-fit: contain; }
+    .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+    .carousel-controls[hidden] { display: none; }
+    .carousel-control, .carousel-dot { border: 1px solid var(--plum); background: var(--paper); color: var(--plum); cursor: pointer; }
+    .carousel-control { min-width: 42px; min-height: 42px; border-radius: 50%; font-size: 1.1rem; }
+    .carousel-control:hover, .carousel-control:focus-visible, .carousel-dot:hover, .carousel-dot:focus-visible { background: var(--plum); color: white; }
+    .carousel-middle { display: flex; align-items: center; gap: 9px; }
+    .carousel-dot { width: 11px; height: 11px; padding: 0; border-radius: 50%; }
+    .carousel-dot[aria-current="true"] { background: var(--plum); }
+    .carousel-control:focus-visible, .carousel-dot:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .about { padding: 82px 20px; }
+    .about-inner { width: min(1000px, 100%); margin: auto; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 54px; }
+    .about-portrait { display: block; width: 100%; min-height: 400px; object-fit: cover; }
+    .about-copy p:last-child { color: var(--muted); line-height: 1.85; }
     .intro { padding: 82px 20px; text-align: center; }
     .section-inner { width: min(850px, 100%); margin: auto; }
     h2 { color: var(--plum); font-size: clamp(2rem, 4vw, 3.15rem); margin: 0 0 17px; }
@@ -75,9 +91,10 @@
       nav { width: 100%; order: 2; justify-content: space-between; gap: 10px; }
       nav .button { min-height: 40px; padding: 0 14px; }
       .hero { padding-top: 20px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .hero-inner, .about-inner { grid-template-columns: 1fr; gap: 32px; }
       .hero-copy { padding: 24px 2px 0; }
-      .portrait-placeholder { min-height: 330px; }
+      .offer-slide img { height: min(60vh, 600px); }
+      .about-portrait { min-height: 330px; }
       .intro, .services, .contact { padding-top: 62px; padding-bottom: 62px; }
     }
     @media (max-width: 420px) {
@@ -101,10 +118,10 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#home" data-view-link="home">Home</a>
+        <a href="#about" data-view-link="about">About Us</a>
         <a href="#services" data-view-link="services">Services</a>
         <a href="#contact" data-view-link="contact">Contact Us</a>
-        <!-- Replace this example URL with J&J Beauty's booking link. -->
-        <a class="button button-primary" href="https://example.com/booking" target="_blank" rel="noopener noreferrer">Book Now</a>
+        <a class="button button-primary" href="https://squareup.com/appointments/book/L0C0Z570J2058" target="_blank" rel="noopener noreferrer">Book Now</a>
       </nav>
     </div>
   </header>
@@ -117,11 +134,30 @@
           <h1 id="home-title">Feel beautiful.<br>Feel like you.</h1>
           <p>Welcome to J&amp;J Beauty, where Priyanka Shah brings care, creativity, and a personal touch to every visit. Take a moment for yourself in our friendly Welland salon.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://example.com/booking" target="_blank" rel="noopener noreferrer">Book an Appointment</a>
+            <a class="button button-primary" href="https://squareup.com/appointments/book/L0C0Z570J2058" target="_blank" rel="noopener noreferrer">Book an Appointment</a>
             <a class="button button-outline" href="#services">Explore Services</a>
           </div>
         </div>
-        <img class="portrait-placeholder" src="images/replace-with-priyanka-shah-portrait.svg" alt="Portrait placeholder for J&amp;J Beauty owner Priyanka Shah">
+        <div class="offers-carousel" role="region" aria-label="Current offers" aria-roledescription="carousel" data-carousel>
+          <p class="offers-fallback" data-carousel-fallback role="status">Offers are loading…</p>
+          <div data-carousel-slides></div>
+          <div class="carousel-controls" role="group" aria-label="Offer carousel controls" data-carousel-controls hidden>
+            <button class="carousel-control" type="button" data-carousel-prev aria-label="Previous offer">‹</button>
+            <div class="carousel-middle" data-carousel-dots></div>
+            <button class="carousel-control" type="button" data-carousel-next aria-label="Next offer">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" data-view="about" aria-labelledby="about-title">
+      <div class="about-inner">
+        <img class="about-portrait" src="images/replace-with-priyanka-shah-portrait.svg" alt="Portrait placeholder for J&amp;J Beauty owner Priyanka Shah">
+        <div class="about-copy">
+          <p class="eyebrow">About us</p>
+          <h2 id="about-title">A personal touch, every visit</h2>
+          <p>Meet Priyanka Shah, the owner of J&amp;J Beauty in Welland. With care, creativity, and a personal approach, Priyanka welcomes each guest to enjoy a moment for themselves and find the beauty services that feel right for them.</p>
+        </div>
       </div>
     </section>
 
@@ -203,7 +239,7 @@
         <h2 id="contact-title">Visit J&amp;J Beauty</h2>
         <div class="contact-card">
           <address>521 Niagara Street, Unit 1<br>Welland, ON L3C 1L7</address>
-          <a class="button button-primary" href="https://example.com/booking" target="_blank" rel="noopener noreferrer">Book Now</a>
+          <a class="button button-primary" href="https://squareup.com/appointments/book/L0C0Z570J2058" target="_blank" rel="noopener noreferrer">Book Now</a>
         </div>
       </div>
     </section>
@@ -211,7 +247,7 @@
   <footer><p>© <span id="year">2026</span> J&amp;J Beauty · Welland, Ontario</p></footer>
   <script>
     (() => {
-      const views = new Set(["home", "services", "contact"]);
+      const views = new Set(["home", "about", "services", "contact"]);
       const viewSections = [...document.querySelectorAll("[data-view]")];
       const viewLinks = [...document.querySelectorAll("[data-view-link]")];
 
@@ -254,6 +290,132 @@
       });
 
       showView(location.hash.slice(1), { normalizeHash: true });
+
+      const carousel = document.querySelector("[data-carousel]");
+      if (carousel) {
+        const fallback = carousel.querySelector("[data-carousel-fallback]");
+        const slideContainer = carousel.querySelector("[data-carousel-slides]");
+        const controls = carousel.querySelector("[data-carousel-controls]");
+        const dotsContainer = carousel.querySelector("[data-carousel-dots]");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let slides = [];
+        let dots = [];
+        let current = 0;
+        let paused = reducedMotion.matches;
+
+        function showSlide(index) {
+          if (!slides.length) return;
+          current = (index + slides.length) % slides.length;
+          slides.forEach((slide, i) => { slide.hidden = i !== current; });
+          dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+        }
+
+        function filenameAlt(filename, index) {
+          const readableName = filename.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
+          return readableName && !/^offer\s*\d*$/i.test(readableName)
+            ? `J&J Beauty offer: ${readableName}`
+            : `J&J Beauty offer poster ${index + 1}`;
+        }
+
+        function imageCanLoad(filename) {
+          return new Promise((resolve) => {
+            const image = new Image();
+            image.onload = () => resolve(true);
+            image.onerror = () => resolve(false);
+            image.src = `images/offers/${encodeURIComponent(filename)}`;
+          });
+        }
+
+        async function loadOffers() {
+          try {
+            const response = await fetch("offers.json");
+            if (!response.ok) throw new Error("Offers list could not be loaded");
+            const filenames = await response.json();
+            if (!Array.isArray(filenames)) throw new Error("Offers list must be a JSON array");
+
+            const safeFilenames = [...new Set(filenames)]
+              .filter((filename) => typeof filename === "string")
+              .map((filename) => filename.trim())
+              .filter((filename) => filename && filename === filename.split(/[\\/]/).pop() && filename !== "." && filename !== "..");
+            const available = await Promise.all(safeFilenames.map(imageCanLoad));
+            const validFilenames = safeFilenames.filter((_, index) => available[index]);
+
+            validFilenames.forEach((filename, index) => {
+              const slide = document.createElement("article");
+              slide.className = "offer-slide";
+              slide.setAttribute("aria-roledescription", "slide");
+              slide.setAttribute("aria-label", `Offer ${index + 1} of ${validFilenames.length}`);
+              slide.hidden = index !== 0;
+
+              const image = document.createElement("img");
+              image.src = `images/offers/${encodeURIComponent(filename)}`;
+              image.alt = filenameAlt(filename, index);
+              slide.append(image);
+              slideContainer.append(slide);
+
+              const dot = document.createElement("button");
+              dot.className = "carousel-dot";
+              dot.type = "button";
+              dot.setAttribute("aria-label", `Show offer ${index + 1}`);
+              dot.setAttribute("aria-current", String(index === 0));
+              dot.addEventListener("click", () => showSlide(index));
+              dotsContainer.append(dot);
+              slides.push(slide);
+              dots.push(dot);
+            });
+
+            if (!slides.length) {
+              fallback.textContent = "No current offers at this time.";
+              return;
+            }
+
+            fallback.hidden = true;
+            controls.hidden = slides.length < 2;
+            if (slides.length < 2) return;
+
+            const toggle = document.createElement("button");
+            toggle.className = "carousel-control";
+            toggle.type = "button";
+            toggle.setAttribute("aria-label", "Pause automatic slide show");
+            toggle.textContent = "Ⅱ";
+            toggle.hidden = reducedMotion.matches;
+            dotsContainer.append(toggle);
+
+            function updateToggle() {
+              toggle.textContent = paused ? "▶" : "Ⅱ";
+              toggle.setAttribute("aria-label", paused ? "Start automatic slide show" : "Pause automatic slide show");
+              toggle.hidden = reducedMotion.matches;
+            }
+
+            carousel.querySelector("[data-carousel-prev]").addEventListener("click", () => showSlide(current - 1));
+            carousel.querySelector("[data-carousel-next]").addEventListener("click", () => showSlide(current + 1));
+            toggle.addEventListener("click", () => {
+              if (reducedMotion.matches) return;
+              paused = !paused;
+              updateToggle();
+            });
+            carousel.addEventListener("mouseenter", () => { carousel.dataset.hovered = "true"; });
+            carousel.addEventListener("mouseleave", () => { delete carousel.dataset.hovered; });
+            reducedMotion.addEventListener("change", () => {
+              paused = reducedMotion.matches;
+              updateToggle();
+            });
+            updateToggle();
+            window.setInterval(() => {
+              const homeView = carousel.closest('[data-view="home"]');
+              const carouselHasFocus = carousel.contains(document.activeElement);
+              if (!paused && !reducedMotion.matches && carousel.dataset.hovered !== "true" && !carouselHasFocus && !document.hidden && !homeView.hidden) showSlide(current + 1);
+            }, 6000);
+          } catch (error) {
+            fallback.hidden = false;
+            fallback.textContent = location.protocol === "file:"
+              ? "Offers need a local web server preview. Open this page through http://localhost to view them."
+              : "No current offers at this time.";
+          }
+        }
+
+        loadOffers();
+      }
     })();
   </script>
 </body>
